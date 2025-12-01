@@ -1,0 +1,33 @@
+.product-counter {
+    display: flex;
+    justify-content: space-between;
+    border: solid 1px black;
+    border-radius: 5px;
+    padding: 10px;
+    margin: 10px;
+    max-width: 200px;
+}
+.counter-wrapper {
+    display: flex;
+}
+
+button {
+    padding: 6px;
+    margin: 10px;
+    max-width: 100px;
+}
+
+form {
+    display: flex;
+    flex-direction: column;
+}
+
+fieldset {
+    display: flex;
+    flex-direction: column;
+    max-width: 500px;
+}
+
+input {
+    margin: 10px;
+}
