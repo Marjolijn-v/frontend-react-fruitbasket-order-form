@@ -1,6 +1,9 @@
 
 import './App.css'
 import {useState} from "react";
+import Counter from "./assets/components/counter/counter.jsx";
+import InputField from "./assets/components/inputField/inputField.jsx";
+import Button from "./assets/components/button/button.jsx";
 
 
 function App() {
@@ -12,18 +15,23 @@ function App() {
         firstname: '',
         lastname: '',
         age: 0,
-        postcode: '',
+        postcode: '0000AB',
         frequency: 'weekly',
         moment: 'day',
         message: '',
         newsletter: false,
-
     })
 
 
     function handleSubmit(e) {
         e.preventDefault();
-        console.log(counterStrawberries, counterBananas, counterApples, counterKiwis, formState)
+        console.log(formState)
+        console.log(`
+        Strawberries: ${counterStrawberries}
+        Bananas: ${counterBananas}
+        Apples: ${counterApples}
+        Kiwi's: ${counterKiwis}
+        `)
     }
 
     function handleChange(e) {
@@ -36,105 +44,78 @@ function App() {
         })
     }
 
+    function handleReset() {
+        setCounterKiwis(0)
+        setCounterApples(0)
+        setCounterBananas(0)
+        setCounterStrawberries(0)
+    }
+
 
     return (
         <>
             <h1>Fruitmand bezorgservice</h1>
             <section className="products">
-                <article className="product-counter">
-                    <p><strong>🍓 Aardbeien</strong></p>
-                    <div className="counter-wrapper">
-                        <button type="button"
-                                onClick={() => setCounterStrawberries(counterStrawberries - 1)}
-                                disabled={counterStrawberries === 0}
-                        >-
-                        </button>
-                        <p>{counterStrawberries}</p>
-                        <button type="button" onClick={() => setCounterStrawberries(counterStrawberries + 1)}>+</button>
-                    </div>
-                </article>
-                <article className="product-counter">
-                    <p><strong>🍌 Bananen</strong></p>
-                    <div className="counter-wrapper">
-                        <button type="button"
-                                onClick={() => setCounterBananas(counterBananas - 1)}
-                                disabled={counterBananas === 0}
-                        > -
-                        </button>
-                        <p>{counterBananas}</p>
-                        <button type="button" onClick={() => setCounterBananas(counterBananas + 1)}>+</button>
-                    </div>
-                </article>
-                <article className="product-counter">
-                    <p><strong>🍎 Appels</strong></p>
-                    <div className="counter-wrapper">
-                        <button type="button"
-                                onClick={() => setCounterApples(counterApples - 1)}
-                                disabled={counterApples === 0}
-                        >-
-                        </button>
-                        <p>{counterApples}</p>
-                        <button type="button" onClick={() => setCounterApples(counterApples + 1)}>+</button>
-                    </div>
-                </article>
-                <article className="product-counter">
-                    <p><strong>🥝 Kiwi</strong></p>
-                    <div className="counter-wrapper">
-                        <button type="button"
-                                onClick={() => setCounterKiwis(counterKiwis - 1)}
-                                disabled={counterKiwis === 0}
-                        >-
-                        </button>
-                        <p>{counterKiwis}</p>
-                        <button type="button" onClick={() => setCounterKiwis(counterKiwis + 1)}>+</button>
-                    </div>
-                </article>
-
-                <button type="button"
-                        onClick={() => (setCounterKiwis(0), setCounterApples(0), setCounterBananas(0), setCounterStrawberries(0))}>Reset
-                </button>
+                <Counter
+                    fruit="🍓 Aardbeien"
+                    counter={counterStrawberries}
+                    setCounter={setCounterStrawberries}
+                />
+                <Counter
+                    fruit="🍌 Bananen"
+                    counter={counterBananas}
+                    setCounter={setCounterBananas}
+                />
+                <Counter
+                    fruit="🍎 Appels"
+                    counter={counterApples}
+                    setCounter={setCounterApples}
+                />
+                <Counter
+                    fruit="🥝 Kiwi's"
+                    counter={counterKiwis}
+                    setCounter={setCounterKiwis}
+                />
+                <Button
+                    type="button"
+                    handle={handleReset}
+                    title="Reset"
+                />
             </section>
             <form onSubmit={handleSubmit}>
                 <fieldset>
-                    <label htmlFor="details-firstname">
-                        Voornaam:
-                        <input
-                            type="text"
-                            id="details-firstname"
-                            name="firstname"
-                            value={formState.firstname}
-                            onChange={handleChange}
-                        />
-                    </label>
-                    <label htmlFor="details-lastname">
-                        Achternaam:
-                        <input
-                            type="text"
-                            id="details-lastname"
-                            name="lastname"
-                            value={formState.lastname}
-                            onChange={handleChange}
-                        />
-                    </label>
-                    <label htmlFor="details-age">
-                        Leeftijd:
-                        <input type="number"
-                               id="details-age"
-                               name="age"
-                               value={formState.age}
-                               placeholder="0"
-                               onChange={handleChange}/>
-                    </label>
-                    <label htmlFor="details-postcode">
-                        Postcode:
-                        <input type="text"
-                               id="details-postcode"
-                               name="postcode"
-                               value={formState.postcode}
-                               placeholder="0000AB"
-                               onChange={handleChange}
-                        />
-                    </label>
+                    <InputField
+                        label="Voornaam:"
+                        details="details-firstname"
+                        type="text"
+                        name="firstname"
+                        state={formState.firstname}
+                        handle={handleChange}
+                    />
+                    <InputField
+                        label="Achternaam:"
+                        details="details-lastname"
+                        type="text"
+                        name="lastname"
+                        state={formState.lastname}
+                        handle={handleChange}
+                    />
+                    <InputField
+                        label="Leeftijd:"
+                        details="details-age"
+                        type="number"
+                        name="age"
+                        state={formState.age}
+                        handle={handleChange}
+                    />
+                    <InputField
+                        label="Postcode:"
+                        details="details-postcode"
+                        type="text"
+                        name="postcode"
+                        state={formState.postcode}
+                        handle={handleChange}
+                    />
                 </fieldset>
                 <fieldset>
                     <label htmlFor="frequency-select">
@@ -192,7 +173,10 @@ function App() {
                 </fieldset>
 
 
-                <button type="submit">Versturen</button>
+                <Button
+                    type="submit"
+                    title="Verzenden"
+                />
 
             </form>
 
