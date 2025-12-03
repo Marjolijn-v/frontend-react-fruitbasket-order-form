@@ -31,6 +31,7 @@ function App() {
         const newValue = e.target.type === "checkbox" ? e.target.checked : e.target.value;
 
         setFormState({
+            ...formState,
             [changedFieldName]: newValue,
         })
     }
